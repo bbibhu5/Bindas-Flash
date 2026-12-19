@@ -247,10 +247,10 @@ fun MainAppScreen(viewModel: MainViewModel) {
                         LeafLogo(size = metrics.headerLogoSizeDp.dp, animated = false)
                         Spacer(modifier = Modifier.width(if (metrics.isCompactWidth) 8.dp else 10.dp))
                         Column {
-                            // Preserved Frosted Header Look: Gradient "Leaf Flasher" title + version badge + "by sid_imp" pill
+                            // Material 3 Expressive Header: Gradient "Bindas Flash" title + version badge + "by Bindas B" pill
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "Leaf Flasher",
+                                    text = "Bindas Flash",
                                     style = TextStyle(
                                         brush = LeafBrandTitleBrush,
                                         fontFamily = IosRoundedFontFamily,
@@ -300,7 +300,7 @@ fun MainAppScreen(viewModel: MainViewModel) {
                                     )
                                     Spacer(modifier = Modifier.width(5.dp))
                                     Text(
-                                        text = "by sid_imp",
+                                        text = "by Bindas B",
                                         style = TextStyle(
                                             brush = LeafCreatorAccentBrush,
                                             fontFamily = IosRoundedFontFamily,
@@ -459,7 +459,10 @@ fun MainAppScreen(viewModel: MainViewModel) {
                                 .width(tabWidth)
                                 .fillMaxHeight()
                                 .clip(CircleShape)
-                                .background(activePillColor)
+                                .background(
+                                    if (selectedTab == NavigationTab.SIDELOAD) BindasBluePinkGradient
+                                    else BindasPrimaryGradient
+                                )
                         )
 
                         val dockIconSize = (19f * metrics.spacingScale.coerceIn(0.88f, 1.08f)).dp

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Leaf Flasher</string>
+    <string name="app_name">Bindas Flash</string>
     <string name="tab_flasher">Flasher</string>
     <string name="tab_partition">Partition</string>
     <string name="tab_sideload">Sideload</string>
@@ -164,7 +164,7 @@
     <string name="ui_flash_one_image">Flash One Image</string>
     <string name="ui_choose_image">Choose Image</string>
     <string name="ui_disable_avb">Disable AVB</string>
-    <string name="ui_extract_1_or_more_img_from_zip">Extract 1 or more img from zip</string>
+    <string name="ui_extract_1_or_more_img_from_zip">Payload Dumper (payload.bin / OTA .zip)</string>
     <string name="ui_pick_rom_zip">Pick ROM ZIP</string>
     <string name="ui_pick_rom_zip_archive">Pick ROM .zip Archive</string>
     <string name="ui_save_boot_init_boot_dtbo_to_downloads_for">Save boot, init_boot, dtbo... to Downloads for KSU / Magisk</string>

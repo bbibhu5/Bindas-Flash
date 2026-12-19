@@ -1403,8 +1403,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                 )
                             }
 
-                            if (name.endsWith(".bat", ignoreCase = true) || name.endsWith(".sh", ignoreCase = true)) {
-                                if (detectedScript == null || name.contains("flash", ignoreCase = true)) {
+                            val scriptScore = FlashScriptParser.scoreScriptFileName(name)
+                            if (scriptScore > 0) {
+                                val currentScore = detectedScript?.name?.let { FlashScriptParser.scoreScriptFileName(it) } ?: -1
+                                if (scriptScore > currentScore) {
                                     detectedScript = file
                                 }
                             }
@@ -1491,8 +1493,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                 )
                             }
 
-                            if (name.endsWith(".bat", ignoreCase = true) || name.endsWith(".sh", ignoreCase = true)) {
-                                if (detectedScript == null || name.contains("flash", ignoreCase = true)) {
+                            val scriptScore = FlashScriptParser.scoreScriptFileName(name)
+                            if (scriptScore > 0) {
+                                val currentScore = detectedScript?.name?.let { FlashScriptParser.scoreScriptFileName(it) } ?: -1
+                                if (scriptScore > currentScore) {
                                     detectedScript = file
                                 }
                             }
@@ -1568,8 +1572,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         )
                     }
 
-                    if (name.endsWith(".bat", ignoreCase = true) || name.endsWith(".sh", ignoreCase = true)) {
-                        if (detectedScriptUri == null || name.contains("flash", ignoreCase = true)) {
+                    val scriptScore = FlashScriptParser.scoreScriptFileName(name)
+                    if (scriptScore > 0) {
+                        val currentScore = detectedScriptName?.let { FlashScriptParser.scoreScriptFileName(it) } ?: -1
+                        if (scriptScore > currentScore) {
                             detectedScriptUri = uri
                             detectedScriptName = name
                         }

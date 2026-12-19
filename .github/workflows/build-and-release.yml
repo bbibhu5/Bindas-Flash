@@ -1,5 +1,5 @@
-name: Build & Release Leaf Flasher
-run-name: Leaf Flasher ${{ github.ref_name }}
+name: Build & Release Bindas Flash
+run-name: Bindas Flash ${{ github.ref_name }}
 
 on:
   push:
@@ -115,7 +115,7 @@ jobs:
           fi
 
           mkdir -p dist
-          APK_NAME="LeafFlasher-by-sid-${TAG_NAME}.apk"
+          APK_NAME="BindasFlash-${TAG_NAME}.apk"
           if [ -f app/build/outputs/apk/release/app-release.apk ]; then
             cp app/build/outputs/apk/release/app-release.apk "dist/${APK_NAME}"
           else
@@ -155,7 +155,7 @@ jobs:
             echo ''
             echo '</div>'
             echo ''
-            echo "## <img src=\"https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/fastlane/metadata/android/en-US/images/icon.png\" width=\"28\" height=\"28\" alt=\"Leaf Flasher\" /> Leaf Flasher \`${TAG_NAME}\` by \`sid_imp\`"
+            echo "## Bindas Flash \`${TAG_NAME}\` by \`Bindas B\` (Forked from Leaf Flasher by \`sid_imp\`)"
             echo ''
             echo 'Android-to-Android USB OTG Fastboot, FastbootD, OTA `payload.bin`, and ADB Sideload flasher for flashing ROMs, extracting partition `.img` files, and sideloading recovery ZIPs without a PC.'
             echo ''
@@ -179,7 +179,7 @@ jobs:
       - name: Upload CI Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LeafFlasher-${{ env.TAG_NAME }}
+          name: BindasFlash-${{ env.TAG_NAME }}
           path: |
             dist/*.apk
           retention-days: 30
@@ -189,7 +189,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG_NAME }}
-          name: Leaf Flasher ${{ env.TAG_NAME }}
+          name: Bindas Flash ${{ env.TAG_NAME }}
           body_path: dist/release-body.md
           draft: false
           prerelease: false

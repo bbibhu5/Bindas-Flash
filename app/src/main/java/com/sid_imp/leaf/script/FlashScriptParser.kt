@@ -10,6 +10,33 @@ import java.io.SequenceInputStream
 object FlashScriptParser {
 
     /**
+     * Scores candidate ROM flash scripts so standard `flash_all.sh` / `flash_all.bat`
+     * (and dirty-flash variants like `flash_all_except_storage`) always win over
+     * bootloader-locking scripts (`flash_all_lock.bat`) or helper scripts.
+     */
+    fun scoreScriptFileName(fileName: String): Int {
+        val base = fileName
+            .substringAfterLast('/')
+            .substringAfterLast('\\')
+            .lowercase()
+            .trim()
+        if (!base.endsWith(".bat") && !base.endsWith(".sh") && !base.endsWith(".cmd")) return -1
+        // Never auto-prioritize scripts that re-lock the bootloader
+        if (base.contains("lock") && !base.contains("unlock")) return 1
+        return when {
+            base == "flash_all.sh" || base == "flash_all.bat" -> 100
+            base == "flash-all.sh" || base == "flash-all.bat" -> 98
+            base.startsWith("flash_all_except_storage") || base.startsWith("flash_all_except_data") -> 92
+            base.startsWith("flash_all") || base.startsWith("flash-all") -> 88
+            base.contains("flash_all") || base.contains("flash-all") -> 84
+            base.contains("update") || base.contains("dirty") -> 70
+            base.contains("flash") -> 60
+            base.contains("install") -> 45
+            else -> 20
+        }
+    }
+
+    /**
      * Normalizes a filename or partition name into its canonical partition stem.
      * Examples: "boot.img" -> "boot", "vendor_boot_a.img" -> "vendor_boot",
      * "super_empty.img" -> "super_empty", "preloader_raw.img" -> "preloader".
@@ -641,7 +668,7 @@ object FlashScriptParser {
                 tok == "-S" && i + 1 < allTokens.size -> {
                     i++ // Skip max sparse size argument (e.g. -S 512M)
                 }
-                tok == "%*" || tok == "%1" || tok == "%2" || tok == "-u" || tok == "--skip-secondary" -> {
+                tok == "%*" || tok == "%1" || tok == "%2" || tok == "$*" || tok == "$@" || tok == "\"$@\"" || tok == "\"$*\"" || tok == "-u" || tok == "--skip-secondary" -> {
                     // Ignore batch argument pass-throughs
                 }
                 else -> {

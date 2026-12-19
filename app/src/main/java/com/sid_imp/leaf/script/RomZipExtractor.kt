@@ -306,14 +306,9 @@ object RomZipExtractor {
                             )
                         )
 
-                        // Extract any flash/install script (.bat / .sh) from ZIP if present
+                        // Extract highest-priority flash script (flash_all.sh / flash_all.bat, avoiding lock scripts)
                         try {
-                            val scriptEntry = findZipEntry(channel, ".bat", "flash")
-                                ?: findZipEntry(channel, ".sh", "flash")
-                                ?: findZipEntry(channel, ".bat", "install")
-                                ?: findZipEntry(channel, ".sh", "install")
-                                ?: findZipEntry(channel, ".bat", "")
-                                ?: findZipEntry(channel, ".sh", "")
+                            val scriptEntry = findBestScriptZipEntry(channel)
                             if (scriptEntry != null && scriptEntry.uncompressedSize in 1..(2 * 1024 * 1024L)) {
                                 val sName = File(scriptEntry.name).name
                                 val sFile = File(targetDir, sName)
@@ -509,8 +504,10 @@ object RomZipExtractor {
 
                         extractedFiles.add(outFile)
 
-                        if (cleanName.endsWith(".bat", ignoreCase = true) || cleanName.endsWith(".sh", ignoreCase = true)) {
-                            if (detectedScript == null || cleanName.contains("flash", ignoreCase = true)) {
+                        val scriptScore = FlashScriptParser.scoreScriptFileName(cleanName)
+                        if (scriptScore > 0) {
+                            val currentScore = detectedScript?.name?.let { FlashScriptParser.scoreScriptFileName(it) } ?: -1
+                            if (scriptScore > currentScore) {
                                 detectedScript = outFile
                             }
                         }
@@ -531,8 +528,10 @@ object RomZipExtractor {
                     val n = f.name.lowercase(Locale.US)
                     if (n == "payload.bin" || n.endsWith(".img") || n.endsWith(".bin") || n.endsWith(".raw") || n.endsWith(".bat") || n.endsWith(".sh")) {
                         extractedFiles.add(f)
-                        if (n.endsWith(".bat") || n.endsWith(".sh")) {
-                            if (detectedScript == null || n.contains("flash")) {
+                        val scriptScore = FlashScriptParser.scoreScriptFileName(n)
+                        if (scriptScore > 0) {
+                            val currentScore = detectedScript?.name?.let { FlashScriptParser.scoreScriptFileName(it) } ?: -1
+                            if (scriptScore > currentScore) {
                                 detectedScript = f
                             }
                         }
@@ -1120,6 +1119,20 @@ object RomZipExtractor {
             }
         }
         return fallbackMatch?.let { resolveZipEntryLocation(channel, it) }
+    }
+
+    internal fun findBestScriptZipEntry(channel: FileChannel): ZipEntryLocation? {
+        val records = scanZipCentralDirectory(channel)
+        var bestRecord: ZipCdRecord? = null
+        var bestScore = -1
+        for (rec in records) {
+            val score = FlashScriptParser.scoreScriptFileName(rec.name)
+            if (score > bestScore) {
+                bestScore = score
+                bestRecord = rec
+            }
+        }
+        return bestRecord?.let { resolveZipEntryLocation(channel, it) }
     }
 
     fun sanitizeArchiveFolderName(archiveName: String): String {

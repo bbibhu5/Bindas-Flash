@@ -6,92 +6,107 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// Samsung OneUI Dark Bubbly Squircle Geometry
+// Material 3 Expressive / Android 16-17 Pill & Squircle Geometry
 val OneUiCardCornerRadius = 28.dp
-val OneUiInnerCornerRadius = 20.dp
-val OneUiChipCornerRadius = 16.dp
+val OneUiInnerCornerRadius = 22.dp
+val OneUiChipCornerRadius = 18.dp
 
 val OneUiCardShape = RoundedCornerShape(OneUiCardCornerRadius)
 val OneUiInnerShape = RoundedCornerShape(OneUiInnerCornerRadius)
 val OneUiChipShape = RoundedCornerShape(OneUiChipCornerRadius)
 val OneUiPillShape = CircleShape
 
-// Subtle AMOLED Multi-Stop Ambient Gradient Backdrop
-val OneUiBgTop = Color(0xFF0A2218)
-val OneUiBgUpperMid = Color(0xFF04110B)
-val OneUiBgMid = Color(0xFF020504)
-val OneUiBgBottom = Color(0xFF051114)
-val OneUiAmoledBlack = Color(0xFF020403)
+// Deep Expressive Multi-Stop Ambient Gradient Backdrop
+val OneUiBgTop = Color(0xFF15122B)
+val OneUiBgUpperMid = Color(0xFF0E1021)
+val OneUiBgMid = Color(0xFF090B14)
+val OneUiBgBottom = Color(0xFF190E24)
+val OneUiAmoledBlack = Color(0xFF070912)
 
 val OneUiBackgroundBrush = Brush.verticalGradient(
     colorStops = arrayOf(
         0.0f to OneUiBgTop,
-        0.26f to OneUiBgUpperMid,
-        0.62f to OneUiBgMid,
+        0.28f to OneUiBgUpperMid,
+        0.64f to OneUiBgMid,
         1.0f to OneUiBgBottom
     )
 )
 
-// Subtle Ambient Radial Glow Colors (drawn softly over dark AMOLED base)
-val OneUiTopGlow = Color(0x221ED484)
-val OneUiBottomGlow = Color(0x1438BDF8)
+// Ambient Radial Glows (Blue-Purple top glow, Pink-Magenta bottom glow)
+val OneUiTopGlow = Color(0x304F8CFF)
+val OneUiBottomGlow = Color(0x26EC4899)
 
-// Crisp OneUI Tonal Card Surfaces (borderless depth over subtle gradient bg)
-val OneUiCardSurface = Color(0xFF131B17)
-val OneUiCardSurfaceAlt = Color(0xFF16201B)
-val OneUiInnerTile = Color(0xFF1B2520)
-val OneUiInnerTileElevated = Color(0xFF222F28)
-val OneUiActiveSurface = Color(0xFF123022)
-val OneUiActiveBorder = Color(0x521ED484)
-val OneUiCardSubtleRim = Color(0x14FFFFFF)
+// Zero-Border Glassmorphism & Soft Tonal Card Surfaces
+val OneUiCardSurface = Color(0xD9161A2C)
+val OneUiCardSurfaceAlt = Color(0xE01B2138)
+val OneUiInnerTile = Color(0xCC212742)
+val OneUiInnerTileElevated = Color(0xE62A3254)
+val OneUiActiveSurface = Color(0xFF281F47)
+val OneUiActiveBorder = Color.Transparent
+val OneUiCardSubtleRim = Color.Transparent
 
-// Frosted-Look Brand Title & Creator Pill Gradient Brushes
+// Vibrant Blue-Purple-Pink Brand & Interactive Gradient Brushes
+val BindasPrimaryGradient = Brush.horizontalGradient(
+    colors = listOf(
+        Color(0xFF4F8CFF),
+        Color(0xFF8B5CF6),
+        Color(0xFFEC4899)
+    )
+)
+
+val BindasBluePinkGradient = Brush.horizontalGradient(
+    colors = listOf(
+        Color(0xFF38BDF8),
+        Color(0xFF6366F1),
+        Color(0xFFEC4899)
+    )
+)
+
 val LeafBrandTitleBrush = Brush.horizontalGradient(
     colors = listOf(
-        Color(0xFFDDF0E5),
-        Color(0xFF8BD8B5),
-        Color(0xFF34C488),
-        Color(0xFF47BDAD)
+        Color(0xFF60A5FA),
+        Color(0xFFA78BFA),
+        Color(0xFFF472B6)
     )
 )
 
 val LeafCreatorAccentBrush = Brush.horizontalGradient(
     colors = listOf(
-        Color(0xFFA2E3C4),
-        Color(0xFF33BF85),
-        Color(0xFF52C99A)
+        Color(0xFF93C5FD),
+        Color(0xFFC4B5FD),
+        Color(0xFFF9A8D4)
     )
 )
 
-// OneUI Accent Palette
-val OneUiEmerald = Color(0xFF1ED484)
-val OneUiEmeraldDeep = Color(0xFF052416)
-val OneUiMint = Color(0xFF7CE8B7)
-val OneUiSage = Color(0xFFB3DFC9)
+// Primary Expressive Accents (Blue-Purple-Pink mapped cleanly to existing tokens)
+val OneUiEmerald = Color(0xFF8B5CF6)
+val OneUiEmeraldDeep = Color(0xFFFFFFFF)
+val OneUiMint = Color(0xFFC4B5FD)
+val OneUiSage = Color(0xFFE9D5FF)
 
-// Sideload / FastbootD Cyan Accents
-val OneUiCyan = Color(0xFF38BDF8)
-val OneUiCyanSurface = Color(0xFF102530)
-val OneUiCyanBorder = Color(0x4D38BDF8)
-val OneUiCyanDeep = Color(0xFF041E2B)
+// Sideload / FastbootD Vibrant Blue Accents
+val OneUiCyan = Color(0xFF4F8CFF)
+val OneUiCyanSurface = Color(0xFF162444)
+val OneUiCyanBorder = Color.Transparent
+val OneUiCyanDeep = Color(0xFFFFFFFF)
 
-// Unified Danger Red Palette (matches No Phone Connected card red #EF4444 everywhere)
-val OneUiDangerRed = Color(0xFFEF4444)
+// Unified Danger Rose-Red Palette
+val OneUiDangerRed = Color(0xFFFB7185)
 val OneUiDangerBright = OneUiDangerRed
-val OneUiDangerSurface = Color(0xFF211313)
-val OneUiDangerActiveSurface = Color(0xFF301616)
-val OneUiDangerBorder = Color(0x66EF4444)
-val OneUiDangerBadge = Color(0xFF351919)
+val OneUiDangerSurface = Color(0xFF2B1421)
+val OneUiDangerActiveSurface = Color(0xFF3E182B)
+val OneUiDangerBorder = Color.Transparent
+val OneUiDangerBadge = Color(0xFF461A2F)
 
 // Amber Notice Accents
-val OneUiAmber = Color(0xFFF59E0B)
-val OneUiAmberSurface = Color(0xFF281D0D)
+val OneUiAmber = Color(0xFFFBBF24)
+val OneUiAmberSurface = Color(0xFF2B2214)
 
 // High-Contrast Readable Text Tokens
-val OneUiTextPrimary = Color(0xFFF3F8F5)
-val OneUiTextSecondary = Color(0xFFA5C2B3)
-val OneUiTextMuted = Color(0xFF6F8F7E)
+val OneUiTextPrimary = Color(0xFFF6F7FC)
+val OneUiTextSecondary = Color(0xFFB4BED8)
+val OneUiTextMuted = Color(0xFF7D88A8)
 
-// Leaves Console & Track Tokens
-val OneUiTerminalBg = Color(0xFF090F0C)
-val OneUiTrack = Color(0xFF223129)
+// Console & Progress Track Tokens
+val OneUiTerminalBg = Color(0xFF0B0E1A)
+val OneUiTrack = Color(0xFF272E4A)

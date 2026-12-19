@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -169,15 +170,21 @@ fun OneUiCard(
                     Modifier
                 }
             )
-            .clip(resolvedShape)
-            .background(animatedContainer)
             .then(
-                if (borderWidth > 0.dp && borderColor != Color.Transparent) {
-                    Modifier.border(borderWidth, borderColor, resolvedShape)
+                if (containerColor.alpha > 0.5f) {
+                    Modifier.shadow(
+                        elevation = 10.dp,
+                        shape = resolvedShape,
+                        clip = false,
+                        ambientColor = Color(0x334F8CFF),
+                        spotColor = Color(0x28EC4899)
+                    )
                 } else {
                     Modifier
                 }
             )
+            .clip(resolvedShape)
+            .background(animatedContainer)
             .padding(resolvedPadding),
         content = content
     )

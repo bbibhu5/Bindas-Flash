@@ -54,8 +54,9 @@ fun LeafLogo(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0x4D1EC981),
-                        Color(0x2419A974),
+                        Color(0x554F8CFF),
+                        Color(0x388B5CF6),
+                        Color(0x22EC4899),
                         Color.Transparent
                     ),
                     radius = this.size.width * 0.7f
@@ -65,7 +66,7 @@ fun LeafLogo(
 
         Image(
             painter = painterResource(id = R.drawable.leaf_emblem),
-            contentDescription = "Leaf Flasher Logo",
+            contentDescription = "Bindas Flash Logo",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit
         )
